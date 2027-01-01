@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1226'/%3E%3Ccircle cx='42' cy='22' r='11' fill='%23e6ecf8'/%3E%3Cpath d='M5 46c9-2 11-15 20-13s9 14 18 11 9-10 16-10' fill='none' stroke='%237fb4ff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="claude:search" content="A full-screen music player for 340 niggunim played on haunted strings. One drawn scene, a small town on a river at night, where every instrument moves something: the tune is a ribbon in the sky, the music box lights windows, the double bass swells the river. Tracks follow each other with no gap. Search by Hebrew name or number, or pick a mood. A music visualizer and jukebox.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Rubik+Wet+Paint&display=swap">
 <style>
 :root{color-scheme:dark;--glow:#cfe0ff}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -41,11 +41,10 @@ svg{width:24px;height:24px;fill:currentColor}
 #start{align-items:center;justify-content:flex-end;text-align:center;padding-bottom:calc(9vh + env(safe-area-inset-bottom));background:linear-gradient(#0000 30%,#05070dcc 78%)}
 #start>*{width:auto}#start h1{font-size:clamp(56px,min(19vw,21vh),132px);margin:0 auto min(26px,3vh);text-shadow:0 3px 28px #000}
 /* NIGht, with GUN standing under NIG: three equal columns, then the small letters */
-.mark{font-weight:700;line-height:.86;width:fit-content}.mark span{display:grid;grid-template-columns:.76em .69em .76em auto;justify-items:center;align-items:baseline}.mark b,.mark i{font-weight:700;font-style:normal}.mark b:nth-child(1){justify-self:end}.mark b:nth-child(3),.mark i{justify-self:start}.mark i{padding-left:.01em}
+.mark{font-family:"Rubik Wet Paint","Frank Ruhl Libre",serif;font-weight:400;line-height:.98;width:fit-content}.mark span{display:grid;grid-template-columns:repeat(3,auto) auto;column-gap:.03em;justify-items:center;align-items:baseline}.mark b,.mark i{font-weight:400;font-style:normal}.mark i{justify-self:start}
 #brand{position:fixed;z-index:1;top:calc(14px + env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));font-size:30px;text-shadow:0 1px 10px #000;transition:opacity 1s;pointer-events:none}.rest #brand{opacity:0}
-#start p{max-width:28em;margin:16px auto 0;color:#dedcd4;text-shadow:0 1px 8px #000;font-size:16px}
 #go{min-height:58px;padding:0 40px;border-radius:29px;background:var(--glow);color:#0a0d16;font-weight:700;font-size:20px}
-#own{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#own{display:block;margin:14px auto 0;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 </style></head><body>
 <canvas id="view" aria-hidden="true"></canvas>
 <div id="ui" hidden>
@@ -63,7 +62,7 @@ svg{width:24px;height:24px;fill:currentColor}
 </div>
 <div id="brand" class="mark" role="img" aria-label="Niggun Night" hidden><span aria-hidden="true"><b>N</b><b>I</b><b>G</b><i>ht</i><b>G</b><b>U</b><b>N</b></span></div>
 <ul id="parts" hidden></ul>
-<div class="sheet" id="start"><div><h1 class="mark" aria-label="Niggun Night"><span aria-hidden="true"><b>N</b><b>I</b><b>G</b><i>ht</i><b>G</b><b>U</b><b>N</b></span></h1><button id="go">Play</button><p>340 niggunim with no gap between them. One town on a river, and every instrument moves something in it.</p><button id="own" hidden>Play the full-quality zips from my phone</button></div></div>
+<div class="sheet" id="start"><div><h1 class="mark" aria-label="Niggun Night"><span aria-hidden="true"><b>N</b><b>I</b><b>G</b><i>ht</i><b>G</b><b>U</b><b>N</b></span></h1><button id="go">Play</button><button id="own" hidden>Play the full-quality zips from my phone</button></div></div>
 <div class="sheet" id="sheet" hidden>
   <div class="top"><input id="find" type="search" placeholder="Hebrew name or number" aria-label="Search niggunim" autocomplete="off"><button id="shut">Close</button></div>
   <div class="chips" id="chips" role="group" aria-label="Mood"></div>
