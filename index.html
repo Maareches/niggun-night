@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1226'/%3E%3Ccircle cx='42' cy='22' r='11' fill='%23e6ecf8'/%3E%3Cpath d='M5 46c9-2 11-15 20-13s9 14 18 11 9-10 16-10' fill='none' stroke='%237fb4ff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="claude:search" content="A full-screen music player for 340 niggunim played on haunted strings. One drawn scene, a small town on a river at night, where every instrument moves something: the tune is a ribbon in the sky, the music box lights windows, the double bass swells the river. Tracks follow each other with no gap. Search by Hebrew name or number, or pick a mood. A music visualizer and jukebox.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Rubik+Wet+Paint&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Rubik+Wet+Paint&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:dark;--glow:#cfe0ff}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -62,7 +62,7 @@ svg{width:24px;height:24px;fill:currentColor}
 </div>
 <div id="brand" class="mark" role="img" aria-label="Niggun Night" hidden><b>Niggun</b> <i>Night</i></div>
 <ul id="parts" hidden></ul>
-<div class="sheet" id="start"><div><h1 class="mark" aria-label="Niggun Night"><span aria-hidden="true"><i>NIG</i><b>GUN</b><i class="ht"><u>H</u><u>T</u></i></span><small aria-hidden="true"><b>Niggun</b> <i>Night</i></small></h1><button id="go">Play</button><button id="own" hidden>Play the full-quality zips from my phone</button></div></div>
+<div class="sheet" id="start"><div><h1 class="mark" aria-label="Niggun Night"><span aria-hidden="true"><i>NIG</i><b>GUN</b><i class="ht"><u>H</u><u>T</u></i></span><small aria-hidden="true"><b>Niggun</b> <i>Night</i></small></h1><button id="go" onclick="this.dataset.early=1">Play</button><button id="own" hidden>Play the full-quality zips from my phone</button></div></div>
 <div class="sheet" id="sheet" hidden>
   <div class="top"><input id="find" type="search" placeholder="Hebrew name or number" aria-label="Search niggunim" autocomplete="off"><button id="shut">Close</button></div>
   <div class="chips" id="chips" role="group" aria-label="Mood"></div>
@@ -523,7 +523,8 @@ function begin(start=true){
   ctx.resume();$('start').hidden=true;$('ui').hidden=$('brand').hidden=false;wake();if(start){fill();pos=0;go(queue[0],0)}
 }
 async function toggle(){if(!cur)return jump(0);playing=!playing;playing?await ctx.resume():await ctx.suspend();face();playing&&awake()}
-$('go').onclick=()=>begin();$('play').onclick=toggle;$('prev').onclick=()=>jump(-1);$('next').onclick=()=>jump(1);
+const early=$('go').dataset.early;$('go').onclick=()=>begin();if(early)setTimeout(()=>begin()); // a tap made before the page was ready still counts
+$('play').onclick=toggle;$('prev').onclick=()=>jump(-1);$('next').onclick=()=>jump(1);
 $('mix').onclick=()=>{shuffle=!shuffle;$('mix').setAttribute('aria-pressed',shuffle);$('mix').setAttribute('aria-label',shuffle?'Random order':'In order of number');reorder();say(shuffle?'Random order':'In order of number');setTimeout(()=>say(''),1800)};
 function reorder(){const me=cur&&cur.t.i;fill();pos=Math.max(0,queue.indexOf(me));if(cur&&!queue.includes(me))pos=-1;if(nxt){turn++;wait=null;drop(nxt,.02);nxt=null;stay(cur)}}
 $('seek').onchange=e=>seek(e.target.value/1000*cur.t.dur);$('seek').oninput=e=>{if(cur)$('now').textContent=clock(e.target.value/1000*cur.t.dur)};
