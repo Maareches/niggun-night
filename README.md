@@ -1,4 +1,4 @@
-# Niggunim by night
+# Niggun Night
 
 A full-screen player for 340 niggunim on haunted strings, with no gap between them. One drawn scene, a small town on a river at night, where every instrument moves something of its own.
 
